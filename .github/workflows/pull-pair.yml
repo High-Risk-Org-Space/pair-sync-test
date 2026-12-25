@@ -13,3 +13,16 @@ jobs:
       workflow_ref: dev
     secrets:
       read_token: ${{ secrets.PAIR_SYNC_READ_TOKEN }}
+
+  downstream-ci:
+    needs: pull
+    if: needs.pull.outputs.changed == 'true'
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ needs.pull.outputs.snapshot_sha }}
+      - name: Verify chained job received new snapshot
+        run: |
+          echo "Chained downstream job triggered for snapshot: ${{ needs.pull.outputs.snapshot_sha }}"
+          cat app.txt
