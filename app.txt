@@ -1,1 +1,1 @@
-snapshot-check-v2 2026-12-25T14:14:17Z
+snapshot-check-v3-chained 2026-12-25T15:24:13Z
